@@ -1,20 +1,72 @@
 <!DOCTYPE html>
-<html>
+<html lang="pl">
 <head>
-    <title>Zakładka nazywac sie tak</title>
+    <meta charset="UTF-8">
+    <title>Quiz o zmianie klimatu</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>To ważny nagłówek!</h1>
-    <p>To tylko akapit tekstu.</p>
-    <h2>A to jest nieco mniejszy nagłówek.</h2>
-    <a href="stronka2.html">kliknij tutaj</a>
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/f-O_TnxIZBA?si=VMgbG_F1s_mDcBQN" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-             <ul>
-                   <li>To jest element listy wypunktowanej (pierwszy)</li>
-                   <li>a to jest drugi element.</li>
-             </ul>
-    <h1>UWAGA KOT!</h1>
-     <img src="imgs/kott.jpeg" alt="Obraz 1">
+
+    <div class="quiz">
+
+        <h1>🌍 Quiz o zmianie klimatu</h1>
+        <p>Sprawdź swoją wiedzę!</p>
+
+        <form id="formularz">
+
+            <h3>1. Co powoduje największą zmianę klimatu?</h3>
+
+            <input type="radio" name="p1" value="0"> Silny wiatr<br>
+            <input type="radio" name="p1" value="1"> Spalanie paliw kopalnych<br>
+            <input type="radio" name="p1" value="0"> Opady śniegu<br><br>
+
+            <h3>2. Jak możemy pomagać środowisku?</h3>
+
+            <input type="radio" name="p2" value="1"> Segregować śmieci<br>
+            <input type="radio" name="p2" value="0"> Wyrzucać śmieci do lasu<br>
+            <input type="radio" name="p2" value="0"> Marnować wodę<br><br>
+
+            <h3>3. Co oznacza skrót CO2?</h3>
+
+            <input type="radio" name="p3" value="1"> Dwutlenek węgla<br>
+            <input type="radio" name="p3" value="0"> Tlen<br>
+            <input type="radio" name="p3" value="0"> Azot<br><br>
+
+            <button type="button" onclick="sprawdz()">Sprawdź wynik</button>
+
+        </form>
+
+        <h2 id="wynik"></h2>
+
+    </div>
+
+<script>
+
+function sprawdz() {
+
+    let punkty = 0;
+
+    let p1 = document.querySelector('input[name="p1"]:checked');
+    let p2 = document.querySelector('input[name="p2"]:checked');
+    let p3 = document.querySelector('input[name="p3"]:checked');
+
+    if(p1){
+        punkty = punkty + Number(p1.value);
+    }
+
+    if(p2){
+        punkty = punkty + Number(p2.value);
+    }
+
+    if(p3){
+        punkty = punkty + Number(p3.value);
+    }
+
+    document.getElementById("wynik").innerHTML = "Twój wynik: " + punkty + " / 3 punktów";
+
+}
+
+</script>
+
 </body>
 </html>

@@ -1,11 +1,59 @@
-body {
-    font-family: Arial,  sans-serif; /* Rodzina czcionek */
-    font-size: 15px; /* Rozmiar głównej czcionki w <p></p> tag  */
-    background-color: #15769c; /* Kolor tła strony internetowej */
-    color: #333333; /* Kolor tła strony internetowej*/ 
+body{
+    background-color: #d8f3dc;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
 }
-h1 {
-    color: #b10101; /* Kolor nagłówka */
-    font-size: 24px; /* Rozmiar czcionki nagłówka */
-    font-family: Georgia, serif; /* Rodzina czcionek używana w nagłówku */
+
+.quiz{
+    width: 600px;
+    margin: 50px auto;
+    background-color: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0px 0px 10px gray;
+}
+
+h1{
+    text-align: center;
+    color: darkgreen;
+}
+
+p{
+    text-align: center;
+    color: #444;
+}
+
+h3{
+    color: green;
+    margin-top: 25px;
+}
+
+input{
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+button{
+    display: block;
+    margin: 30px auto;
+    padding: 12px 25px;
+    background-color: green;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover{
+    background-color: darkgreen;
+}
+
+#wynik{
+    text-align: center;
+    color: blue;
+    margin-top: 20px;
+    font-size: 24px;
+    font-weight: bold;
 }
