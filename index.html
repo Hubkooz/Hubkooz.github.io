@@ -29,6 +29,14 @@
 
             <h1>Quiz o zmianie klimatu</h1>
 
+            <div id="licznik">
+                Pytanie 1 z 5
+            </div>
+
+            <div class="pasek">
+                <div id="postep"></div>
+            </div>
+
             <div id="pytanie"></div>
 
             <button type="button" onclick="dalej()" id="przycisk">
@@ -37,141 +45,225 @@
 
             <h2 id="wynik"></h2>
 
+            <button type="button" onclick="zagrajPonownie()" id="ponownie">
+                Zagraj ponownie
+            </button>
+
         </div>
 
     </div>
 
 
-    <script>
+<script>
 
-        let numerPytania = 0;
-        let punkty = 0;
-
-
-        let pytania = [
-
-            {
-                tresc: "1. Co powoduje największą zmianę klimatu?",
-                odpowiedzi: [
-                    ["Silny wiatr", 0],
-                    ["Spalanie paliw kopalnych", 1],
-                    ["Opady śniegu", 0]
-                ]
-            },
-
-            {
-                tresc: "2. Jak możemy pomagać środowisku?",
-                odpowiedzi: [
-                    ["Segregować śmieci", 1],
-                    ["Wyrzucać śmieci do lasu", 0],
-                    ["Marnować wodę", 0]
-                ]
-            },
-
-            {
-                tresc: "3. Co oznacza skrót CO2?",
-                odpowiedzi: [
-                    ["Dwutlenek węgla", 1],
-                    ["Tlen", 0],
-                    ["Azot", 0]
-                ]
-            },
-
-            {
-                tresc: "4. Co może pomóc zmniejszyć emisję CO2?",
-                odpowiedzi: [
-                    ["Korzystanie z energii odnawialnej", 1],
-                    ["Spalanie większej ilości węgla", 0],
-                    ["Zostawianie włączonego światła", 0]
-                ]
-            },
-
-            {
-                tresc: "5. Które źródło energii jest odnawialne?",
-                odpowiedzi: [
-                    ["Węgiel", 0],
-                    ["Ropa naftowa", 0],
-                    ["Energia słoneczna", 1]
-                ]
-            }
-
-        ];
+let numerPytania = 0;
+let punkty = 0;
 
 
-        function rozpocznij() {
+let pytania = [
 
-            document.getElementById("start").style.display = "none";
+    {
+        tresc: "1. Co powoduje największą zmianę klimatu?",
+        odpowiedzi: [
+            ["Silny wiatr", 0],
+            ["Spalanie paliw kopalnych", 1],
+            ["Opady śniegu", 0]
+        ]
+    },
 
-            document.getElementById("quiz").style.display = "block";
+    {
+        tresc: "2. Jak możemy pomagać środowisku?",
+        odpowiedzi: [
+            ["Segregować śmieci", 1],
+            ["Wyrzucać śmieci do lasu", 0],
+            ["Marnować wodę", 0]
+        ]
+    },
 
-            pokazPytanie();
+    {
+        tresc: "3. Co oznacza skrót CO2?",
+        odpowiedzi: [
+            ["Dwutlenek węgla", 1],
+            ["Tlen", 0],
+            ["Azot", 0]
+        ]
+    },
 
-        }
+    {
+        tresc: "4. Co może pomóc zmniejszyć emisję CO2?",
+        odpowiedzi: [
+            ["Korzystanie z energii odnawialnej", 1],
+            ["Spalanie większej ilości węgla", 0],
+            ["Zostawianie włączonego światła", 0]
+        ]
+    },
+
+    {
+        tresc: "5. Które źródło energii jest odnawialne?",
+        odpowiedzi: [
+            ["Węgiel", 0],
+            ["Ropa naftowa", 0],
+            ["Energia słoneczna", 1]
+        ]
+    }
+
+];
 
 
-        function pokazPytanie() {
+function rozpocznij() {
 
-            let pytanie = pytania[numerPytania];
+    numerPytania = 0;
+    punkty = 0;
 
-            let html = "<h3>" + pytanie.tresc + "</h3>";
+    document.getElementById("start").style.display = "none";
 
-            for (let i = 0; i < pytanie.odpowiedzi.length; i++) {
+    document.getElementById("quiz").style.display = "block";
 
-                html += `
+    document.getElementById("wynik").innerHTML = "";
+
+    document.getElementById("ponownie").style.display = "none";
+
+    document.getElementById("przycisk").style.display = "block";
+
+    pokazPytanie();
+
+}
+
+
+function pokazPytanie() {
+
+    let pytanie = pytania[numerPytania];
+
+    let html = "<h3>" + pytanie.tresc + "</h3>";
+
+    for (let i = 0; i < pytanie.odpowiedzi.length; i++) {
+
+        html += `
+            <div class="odpowiedz">
+                <label>
                     <input 
                         type="radio" 
                         name="odpowiedz" 
                         value="${pytanie.odpowiedzi[i][1]}"
                     >
+                    ${pytanie.odpowiedzi[i][0]}
+                </label>
+            </div>
+        `;
 
-                    ${pytanie.odpowiedzi[i][0]}<br>
-                `;
+    }
 
-            }
-
-            document.getElementById("pytanie").innerHTML = html;
-
-        }
-
-
-        function dalej() {
-
-            let zaznaczona =
-                document.querySelector('input[name="odpowiedz"]:checked');
+    document.getElementById("pytanie").innerHTML = html;
 
 
-            if (!zaznaczona) {
-
-                alert("Wybierz odpowiedź!");
-
-                return;
-
-            }
+    document.getElementById("licznik").innerHTML =
+        "Pytanie " + (numerPytania + 1) + " z 5";
 
 
-            punkty = punkty + Number(zaznaczona.value);
+    let procent = ((numerPytania + 1) / 5) * 100;
 
-            numerPytania++;
+    document.getElementById("postep").style.width =
+        procent + "%";
+
+}
 
 
-            if (numerPytania < pytania.length) {
+function dalej() {
 
-                pokazPytanie();
+    let zaznaczona =
+        document.querySelector('input[name="odpowiedz"]:checked');
 
-            } else {
 
-                document.getElementById("pytanie").innerHTML = "";
+    if (!zaznaczona) {
 
-                document.getElementById("przycisk").style.display = "none";
+        alert("Wybierz odpowiedź!");
 
-                document.getElementById("wynik").innerHTML =
-                    "Twój wynik: " + punkty + " / 5 punktów";
+        return;
 
-            }
+    }
 
-        }
 
-    </script>
+    punkty = punkty + Number(zaznaczona.value);
+
+    numerPytania++;
+
+
+    if (numerPytania < pytania.length) {
+
+        pokazPytanie();
+
+    } 
+    
+    else {
+
+        pokazWynik();
+
+    }
+
+}
+
+
+function pokazWynik() {
+
+    document.getElementById("pytanie").innerHTML = "";
+
+    document.getElementById("licznik").innerHTML =
+        "Quiz zakończony";
+
+
+    document.getElementById("postep").style.width = "100%";
+
+
+    document.getElementById("przycisk").style.display = "none";
+
+
+    let tekst = "";
+
+
+    if (punkty === 5) {
+
+        tekst = "Świetnie! Masz bardzo dużą wiedzę o zmianie klimatu.";
+
+    } 
+    
+    else if (punkty >= 3) {
+
+        tekst = "Bardzo dobrze! Znasz podstawowe informacje o zmianie klimatu.";
+
+    } 
+    
+    else {
+
+        tekst = "Możesz jeszcze trochę poćwiczyć i dowiedzieć się więcej.";
+
+    }
+
+
+    document.getElementById("wynik").innerHTML =
+        "Twój wynik: " + punkty + " / 5 punktów<br><span>" + tekst + "</span>";
+
+
+    document.getElementById("ponownie").style.display = "block";
+
+}
+
+
+function zagrajPonownie() {
+
+    numerPytania = 0;
+    punkty = 0;
+
+    document.getElementById("wynik").innerHTML = "";
+
+    document.getElementById("ponownie").style.display = "none";
+
+    document.getElementById("przycisk").style.display = "block";
+
+    pokazPytanie();
+
+}
+
+</script>
 
 </body>
 </html>

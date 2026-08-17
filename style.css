@@ -67,6 +67,47 @@ p {
 }
 
 
+#licznik {
+    text-align: center;
+
+    color: #666;
+
+    font-size: 16px;
+
+    margin-top: 25px;
+
+    margin-bottom: 10px;
+}
+
+
+.pasek {
+    width: 100%;
+
+    height: 10px;
+
+    background-color: #e0e0e0;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    margin-bottom: 25px;
+}
+
+
+#postep {
+    width: 20%;
+
+    height: 100%;
+
+    background-color: #2e8b57;
+
+    border-radius: 10px;
+
+    transition: width 0.3s;
+}
+
+
 #pytanie {
     min-height: 180px;
 }
@@ -83,17 +124,24 @@ h3 {
 }
 
 
-input {
-    margin: 10px;
+.odpowiedz {
+    margin: 12px 0;
 
+    padding: 5px;
+
+    color: #444;
+
+    font-size: 17px;
+}
+
+
+.odpowiedz label {
     cursor: pointer;
 }
 
 
-label {
-    font-size: 17px;
-
-    color: #444;
+input {
+    margin-right: 10px;
 
     cursor: pointer;
 }
@@ -137,6 +185,24 @@ button:hover {
     color: #0066cc;
 
     font-size: 26px;
+
+    line-height: 1.6;
+}
+
+
+#wynik span {
+    display: block;
+
+    color: #666;
+
+    font-size: 17px;
+
+    margin-top: 10px;
+}
+
+
+#ponownie {
+    display: none;
 }
 
 
