@@ -34,6 +34,19 @@ p {
     margin-bottom: 30px;
 }
 
+#start {
+    text-align: center;
+    padding: 30px 0;
+}
+
+#start h1 {
+    margin-bottom: 15px;
+}
+
+#start p {
+    margin-bottom: 35px;
+}
+
 #pytanie {
     min-height: 180px;
 }
